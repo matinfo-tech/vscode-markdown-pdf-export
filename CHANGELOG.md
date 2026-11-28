@@ -6,6 +6,13 @@ All notable changes to the Markdown PDF Export extension for VS Code. The format
 
 ## [Unreleased]
 
+### Changed
+
+- The documentation opens in VS Code's display language when the site has it: French, German or
+  Spanish. This covers **Open Documentation**, the links in `pdf:` hovers and suggestions, the
+  **Help** links of the PDF panel, and the links of the Get Started walkthrough. Other languages
+  open the English pages.
+
 ## [0.1.8] - 2026-11-28
 
 ### Changed
