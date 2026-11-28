@@ -3,6 +3,7 @@
  * Pure: the unit tests run it on the real file of the pinned exporter, so an exporter update
  * that changes the page breaks a test, not the panel.
  */
+import { DOCS_SITE, docsLanguage, localDocsUrl } from "./docs.ts";
 import { t, translate } from "./l10n.ts";
 
 /**
@@ -103,6 +104,9 @@ body.mpe-preview .desk { height: 100vh; border: 0; }
 
 const escapeAttr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
+/** A link of the page to the documentation site. */
+const DOCS_HREF = new RegExp(`href="(${DOCS_SITE.replace(/[.]/g, "\\.")}/[^"]*)"`, "g");
+
 /** Replace exactly one occurrence, or fail loudly: the Studio page is not what we expect. */
 function swap(html: string, find: string | RegExp, replacement: string, what: string): string {
   const count = typeof find === "string" ? html.split(find).length - 1 : (html.match(new RegExp(find, "g")) ?? []).length;
@@ -150,6 +154,15 @@ export function studioPanelHtml(indexHtml: string, uris: StudioPageUris): string
     /<div class="frames">\s*<iframe\b[^>]*><\/iframe>\s*<iframe\b[^>]*><\/iframe>\s*<\/div>/,
     `<div class="frames"><div id="pdf-pages" tabindex="0" role="document" aria-label="${escapeAttr(t("PDF preview"))}"></div></div>`,
     "pair of preview frames",
+  );
+  // Studio's Help links open the documentation in VS Code's display language. The host script
+  // does the same for the links Studio adds while it runs, from the language given here.
+  html = html.replace(DOCS_HREF, (_, url: string) => `href="${localDocsUrl(url)}"`);
+  html = swap(
+    html,
+    '<meta name="mpe-pdf-worker"',
+    `<meta name="mpe-docs-language" content="${escapeAttr(docsLanguage())}">\n<meta name="mpe-pdf-worker"`,
+    "worker meta",
   );
   if (/<iframe\b/i.test(html)) throw new Error("Studio page: a viewer frame is left that the panel cannot show.");
   if (/(?:src|href)="\//.test(html)) throw new Error("Studio page: a file is still loaded from the server root.");

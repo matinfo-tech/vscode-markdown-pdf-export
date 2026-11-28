@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
+import { useDocsLanguage } from "../../src/docs.ts";
 import { studioPanelHtml } from "../../src/studio-html.ts";
 
 // The real page of the pinned exporter: an exporter update that changes it must fail here.
@@ -40,6 +41,21 @@ describe("studioPanelHtml", () => {
     assert.ok(links.length >= 6, `found ${links.length}`);
     for (const [tag] of links) assert.match(tag, /rel="noopener noreferrer"/);
     assert.ok(html.includes('href="https://markdown-pdf.matinfo.tech/advanced/header-footer"'));
+  });
+
+  it("opens Studio's Help links in the documentation's language", () => {
+    useDocsLanguage("fr");
+    try {
+      const french = studioPanelHtml(index, uris);
+      const links = [...french.matchAll(/href="(https:\/\/markdown-pdf\.matinfo\.tech\/[^"]*)"/g)].map((m) => m[1] ?? "");
+      assert.ok(links.length >= 6, `found ${links.length}`);
+      for (const link of links) assert.match(link, /^https:\/\/markdown-pdf\.matinfo\.tech\/fr\//);
+      assert.ok(french.includes('href="https://markdown-pdf.matinfo.tech/fr/advanced/styling#fonts"'));
+      assert.ok(french.includes('<meta name="mpe-docs-language" content="fr">'));
+    } finally {
+      useDocsLanguage(undefined);
+    }
+    assert.ok(html.includes('<meta name="mpe-docs-language" content="">'));
   });
 
   it("keeps links to the documentation site as they are", () => {

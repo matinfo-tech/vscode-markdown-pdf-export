@@ -5,6 +5,7 @@ import { exportCommand, installBrowser, type Context } from "./commands/export.t
 import { openDocs, openFolderSettingsFile, openSettingsFile, runDoctor, showMenu, statusBarItem } from "./commands/tools.ts";
 import { mcpLaunch, registerMcp, type McpLaunch } from "./mcp.ts";
 import { registerFrontMatterCompletion } from "./completion.ts";
+import { useDocsLanguage } from "./docs.ts";
 import { useTranslations } from "./l10n.ts";
 import { siteTrusted, trustSite, watchSchemaTrust } from "./schema-trust.ts";
 import { problemsOf, registerDiagnostics } from "./diagnostics.ts";
@@ -39,6 +40,9 @@ function exporterVersion(extensionPath: string): string {
 export function activate(context: vscode.ExtensionContext): Api {
   // Before anything shows text: VS Code's translations for its display language, if any.
   useTranslations(vscode.l10n.bundle);
+  // The documentation site follows the display language even where the extension is not
+  // translated: it is written in more languages than the extension.
+  useDocsLanguage(vscode.env.language);
   const output = vscode.window.createOutputChannel("Markdown PDF Export");
   const ctx: Context = { extensionPath: context.extensionPath, output, packageJSON: context.extension.packageJSON };
   const studio = { extensionUri: context.extensionUri, output };
