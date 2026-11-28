@@ -6,6 +6,7 @@
 //    because a VS Code panel has no built-in PDF viewer;
 //  - buttons over the preview: show or hide the design controls, export, and help.
 import * as pdfjs from "pdfjs-dist/legacy/build/pdf.min.mjs";
+import { localDocsUrl, useDocsLanguage } from "../docs.ts";
 
 const vscode = acquireVsCodeApi();
 const realFetch = window.fetch.bind(window);
@@ -25,6 +26,18 @@ try {
 } catch {
   // English, then.
 }
+
+// Documentation links in VS Code's display language. The extension already changed those of the
+// page (src/studio-html.ts); this catches the ones Studio adds while it runs, just before they open.
+useDocsLanguage(document.querySelector('meta[name="mpe-docs-language"]')?.content);
+const toDocsLanguage = (event) => {
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  if (!link) return;
+  const local = localDocsUrl(link.href);
+  if (local !== link.href) link.href = local;
+};
+document.addEventListener("click", toDocsLanguage, true);
+document.addEventListener("auxclick", toDocsLanguage, true);
 
 // Problems inside the panel are invisible otherwise: send them to the extension's output.
 const report = (message) => vscode.postMessage({ type: "panel-error", message: String(message) });

@@ -27,10 +27,42 @@ export const DOCS_TOPICS: readonly DocsTopic[] = [
   { id: "help", label: toTranslate("Something Not Working?"), detail: toTranslate("common problems and their fixes"), path: "/help" },
 ];
 
-/** The page of a topic; the site's home page for an unknown one. */
+/**
+ * The languages the site is written in besides English. Each has every English page at the same
+ * path under its own folder (`/fr/advanced/per-document`), with the same section anchors.
+ */
+export const DOCS_LANGUAGES: readonly string[] = ["fr", "de", "es"];
+
+/** Files every language shares, at the same path: the settings schema, images, sample PDFs, logo. */
+const SHARED = /^\/(?:(?:schema|img|samples)\/|logo\.png$)/;
+
+/** "/fr" when the documentation is read in French; "" for English. */
+let prefix = "";
+
+/**
+ * Open the documentation in VS Code's display language ("fr", "de-ch"…) when the site has it,
+ * in English otherwise. Pure, like `useTranslations`: the extension calls it at start.
+ */
+export function useDocsLanguage(displayLanguage: string | undefined): void {
+  const language = (displayLanguage ?? "").toLowerCase().split("-")[0] ?? "";
+  prefix = DOCS_LANGUAGES.includes(language) ? `/${language}` : "";
+}
+
+/** The documentation's language, for `useDocsLanguage` in the PDF panel: "fr", or "" for English. */
+export const docsLanguage = (): string => prefix.slice(1);
+
+/** A page of the site in the documentation's language. Other addresses are returned as they are. */
+export function localDocsUrl(url: string): string {
+  if (!prefix || !url.startsWith(`${DOCS_SITE}/`)) return url;
+  const rest = url.slice(DOCS_SITE.length);
+  const inLanguage = DOCS_LANGUAGES.some((language) => new RegExp(`^/${language}(?:[/#?]|$)`).test(rest));
+  return inLanguage || SHARED.test(rest) ? url : `${DOCS_SITE}${prefix}${rest}`;
+}
+
+/** The page of a topic; the site's home page for an unknown one. In the documentation's language. */
 export function docsUrl(id?: string): string {
   const topic = DOCS_TOPICS.find((t) => t.id === id);
-  return `${DOCS_SITE}${topic?.path ?? "/"}`;
+  return localDocsUrl(`${DOCS_SITE}${topic?.path ?? "/"}`);
 }
 
 /** `[label](url)` for a completion item or hover. */

@@ -17,4 +17,4 @@ Pendant que vous tapez dans le bloc `pdf:`, VS Code suggère les clés et leurs 
 
 `author` est ce qu'imprime `{author}`. Définissez une valeur par défaut une fois dans votre fichier de paramètres (`"author": "Marie Dupont"`) ; le `author:` propre à un document la remplace, et `author: none` n'imprime aucun auteur.
 
-Toutes les clés du bloc `pdf:`, avec des exemples : [One document, its own design](https://markdown-pdf.matinfo.tech/advanced/per-document) (en anglais).
+Toutes les clés du bloc `pdf:`, avec des exemples : [Par document](command:markdownPdfExport.openDocs?%5B%22per-document%22%5D).

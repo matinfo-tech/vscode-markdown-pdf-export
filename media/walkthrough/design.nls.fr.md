@@ -4,6 +4,6 @@ Cliquez sur **Concevoir les pages** dans le panneau d'aperçu. Choisissez un sty
 
 Chaque choix s'affiche aussitôt sur le vrai PDF. Appuyez sur **Enregistrer** pour garder la conception : elle va dans un seul fichier de paramètres, partagé par la ligne de commande et vos autres éditeurs.
 
-Chaque section a un lien **Aide**. Pour régler chaque option à la main dans le fichier de paramètres, voir la [référence de l'en-tête et du pied de page](https://markdown-pdf.matinfo.tech/reference/header-footer) (en anglais).
+Chaque section a un lien **Aide**. Pour régler chaque option à la main dans le fichier de paramètres, voir la [référence de l'en-tête et du pied de page](command:markdownPdfExport.openDocs?%5B%22header-footer-reference%22%5D).
 
 [Concevoir les pages](command:markdownPdfExport.openStudio)

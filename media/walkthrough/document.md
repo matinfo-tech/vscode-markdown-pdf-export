@@ -17,4 +17,4 @@ While you type inside the `pdf:` block, VS Code suggests the keys and their valu
 
 `author` is what `{author}` prints. Set a default once in your settings file (`"author": "Jane Smith"`); a document's own `author:` replaces it, and `author: none` prints no author.
 
-Every key of the `pdf:` block, with examples: [One document, its own design](https://markdown-pdf.matinfo.tech/advanced/per-document).
+Every key of the `pdf:` block, with examples: [One document, its own design](command:markdownPdfExport.openDocs?%5B%22per-document%22%5D).
